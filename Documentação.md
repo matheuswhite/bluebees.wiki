@@ -1,5 +1,5 @@
 # Sumário
-- Introdução
+- [Introdução](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#introdu%C3%A7%C3%A3o)
 - Instalação
 - Uso
 
