@@ -1,12 +1,12 @@
-## Sumário
+# Sumário
 - Introdução
 - Instalação
 - Uso
 
-## Introdução
+# Introdução
 Esta ferramenta tem como propósito auxiliar o provisionamento e a configuração de redes mesh Bluetooth. As próximas seções mostrarão como instalar e utilizar esta ferramenta.
 
-## Instalação
+# Instalação
 Para instalar a versão mais nova do Bluebees, é preciso clonar o repositório da branch master. Caso uma versão mais antiga for necessária, é possível alterar a branch atual para uma das tags disponível. As tags representam as versões do Blueebees.
 ```shell
 git clone https://github.com/matheuswhite/bluebees.git
@@ -19,4 +19,17 @@ pip3 install -r requirements.txt
 ```
 Após a execução dos comandos acima, a ferramenta Bluebees estará pronta para executar.
 
-## Uso
+# Uso
+A utilização desta ferramenta é feita através de comandos no terminal (prompt de comando, no Windows). Estes comandos possuem o seguinte formato:
+```
+python3 bluesbees.py [MODULE] [COMMAND] [ARGS]
+python bluesbees.py [MODULE] [COMMAND] [ARGS]
+```
+Se o sistema operacional utilizado for do tipo UNIX, então o comando deve seguir o primeiro formato. Caso o sistema operacional utilizado for Windows, então o comando deve seguir o segundo formato. As partes do comando entre colchetes são variáveis. Isto é, dependendo do contexto estas partes terão valores diferentes. A parte `[MODULE]` representa os módulos da ferramenta. Os módulos existentes são: network, application, node e device. Estes módulos são descritos nas seções abaixo. `[COMMAND]` representa os comandos disponíveis em cada módulo. `[ARGS]` representa os argumentos e opções dos comandos. Para obter mais informações acerca dos módulos e comandos dos módulos pode-se utilizar a flag `--help` ao final do comando.
+
+## Módulos
+### Network
+### Application
+### Node
+
+## Templetes
