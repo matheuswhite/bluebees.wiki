@@ -41,23 +41,28 @@ As partes do comando entre colchetes são variáveis. Isto é, dependendo do con
 
 ## Módulos
 ### core
-**>>FALAR SOBRE OS ARGUMENTOS DO COMANDO 'RUN'**
 
-Este módulo é o "coração" da ferramenta. Sem ele a ferramenta não conseguiria executar suas principais funções. Este módulo contém somente um comando, o comando `run`. Este comando é responsável por iniciar características fundamentais da ferramenta. Alguns comandos de outros módulos necessitam que este comando esteja executando concorrentemente, para funcionar corretamente. Esta dependência estará marcada, nesta documentação, como: `[CORE REQUIRED]`. O comando `run` deve ser executado em um terminal separado, pois sua execução não tem fim. Para encerrar a execução desse comando deve-se pressionar `Ctrl+C` (no terminal que o comando está executando). O formato do comando é o seguinte:
+Este módulo é o "coração" da ferramenta. Sem ele a ferramenta não conseguiria executar suas principais funções. Este módulo contém somente um comando, o comando `run`. Este comando é responsável por iniciar características fundamentais da ferramenta. Alguns comandos de outros módulos necessitam que este comando esteja executando concorrentemente, para funcionar corretamente. Esta dependência estará marcada, nesta documentação, como: `[CORE REQUIRED]`. O comando `run` deve ser executado em um terminal separado, pois sua execução não tem fim. Para encerrar a execução desse comando deve-se pressionar `Ctrl+C` (no terminal que o comando está executando). Esse comando possui dois argumentos opcionais. O primeiro argumento é para indicar a porta serial, no qual o Dongle está conectado. Este argumento é passado através da flag `--port` (ou `-p`). O outro argumento desse comando é o baudrate do Dongle. O valor padrão do baudrate do Dongle e do argumento são 115200. O valor deste argumento é passado através da flag `--baudrate` (ou `-b`). Alguns exemplos deste comando são mostrados a seguir:
+
 ```shell
+(UNIX)
 python3 bluebees.py core run
+python3 bluebees.py core run --port /dev/ttyACM1
+python3 bluebees.py core run --port /dev/ttyACM1 -b 9600
+(Windows)
 python bluebees.py core run
+python bluebees.py core run --port COM3
+python bluebees.py core run --port COM3 -b 9600
 ```
 
 ### net
 O módulo `net` é responsável pelo gerenciamento das redes mesh bluetooth da ferramenta. Este módulo possui os seguintes comandos:
 
 ### *new*
-**>>FALAR QUE A CHAVE É UMA HEXSTRING**
 
 Este comando cria uma nova rede mesh bluetooth. Este comando é necessário para a criação de aplicações e nós. Existe três argumentos possíveis:
 * **nome**: Este argumento é passado após a flag `--name` (ou `-n`). Seu valor definirá o nome da rede que será criada. Caso uma rede com o mesmo nome já exista, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
-* **chave**: Este argumento é passado após a flag `--key` (out `-k`). Seu valor definirá a chave de rede (_NetKey_) da rede que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de rede (_NetKey_) da rede que será criada. O comando retornará um erro, se já existir uma rede com o valor da chave de rede (_NetKey_) especificado.
+* **chave**: Este argumento é passado após a flag `--key` (out `-k`). Seu valor definirá a chave de rede (_NetKey_) da rede que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de rede (_NetKey_) da rede que será criada. Esse argumento deve ser uma _hexstring_. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir uma rede com o valor da chave de rede (_NetKey_) especificado.
 * **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome da aplicação) e `key` (representando a chave de rede). O comando retornará um erro, se:
   * Não existir a palavra-chave `name` no arquivo especificado;
   * Já existir uma rede com o nome especificado no arquivo;
@@ -109,12 +114,11 @@ python bluebees.py net info -n rede-test
 O módulo `app` é responsável pelo gerenciamento das aplicações dentro das redes mesh bluetooth. Este módulo possui os seguintes comandos:
 
 ### *new*
-**>>FALAR QUE A CHAVE É UMA HEXSTRING**
 
 Este comando cria uma nova aplicação associada à uma rede mesh bluetooth. Existe quatro argumentos possíveis:
 * **nome**: Este argumento é passado após a flag `--name` (ou `-n`). Seu valor definirá o nome da aplicação que será criada. Caso uma aplicação com o mesmo nome já exista, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
 * **rede**: Este argumento é passado após a flag `--network` (ou `-w`). Seu valor definirá o nome da rede, na qual a aplicação será cadastrada. Caso não exista uma rede com o nome especificado, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
-* **chave**: Este argumento é passado após a flag `--key` (out `-k`). Seu valor definirá a chave de aplicação (_AppKey_) da aplicação que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de aplicação (_AppKey_) da aplicação que será criada. O comando retornará um erro, se já existir uma aplicação com o valor da chave de aplicação (_AppKey_) especificado.
+* **chave**: Este argumento é passado após a flag `--key` (out `-k`). Seu valor definirá a chave de aplicação (_AppKey_) da aplicação que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de aplicação (_AppKey_) da aplicação que será criada. Esse argumento deve ser uma _hexstring_. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir uma aplicação com o valor da chave de aplicação (_AppKey_) especificado.
 * **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome da aplicação), `network` (representando o nome da rede, na qual a aplicação será cadrastrada) e `key` (representando a chave de aplicação). O comando retornará um erro, se:
   * Não existir a palavra-chave `name` no arquivo especificado;
   * Não existir a palavra-chave `network` no arquivo especificado;
