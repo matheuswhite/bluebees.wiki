@@ -58,16 +58,50 @@ Este comando apresenta as informações de um nó criado na ferramenta. O único
 Um exemplo do comando é mostrado abaixo:
 ```shell
 (UNIX)
-python3 bluebees.py node info -n node-test
+python3 bluebees.py node info -n no-test
 (Windows)
-python bluebees.py node info -n node-test
+python bluebees.py node info -n no-test
 ```
 
 ### Comando `send`
 _**[CORE REQUIRED]**_
+Este comando envia uma mensagem para um nó da rede mesh bluetooth. Este comando pode receber 4 argumentos e uma opção:
+* **alvo**: Este argumento é passado após a flag `--target` (ou `-t`). Seu valor definirá o nome do nó, cuja a mensagem será enviada. Caso não exista um nó com o nome especificado, então o comando retornará um erro. Este argumento é obrigatório.
+* **opcode**: Este argumento é passado após a flag `--opcode` (ou `-o`). Seu valor definirá o opcode da mensagem que será enviada. Esse argumento deve ser uma _hexstring_, contendo 1, 2 ou 3 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. Este argumento é obrigatório.
+* **parametros**: Este argumento é passado após a flag `--parameters` (ou `-p`). Seu valor definirá os parametros da mensagem que será enviada. Esse argumento deve ser uma _hexstring_, contendo no máximo 379 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. Este argumento é obrigatório.
+* **aplicação**: Este argumento é passado após a flag `--app` (ou `-a`). Seu valor definirá qual será a aplicação utilizada pela mensagem. Esse argumento não é obrigatório. Caso esse argumento não for especificado, então a ferramenta irá utilizar a primeira aplicação que o nó está cadastrado. O comando retornará um erro se o nó não estiver cadastrado em nenhuma aplicação e a opção `--devkey` não for habilitada.
+* **devkey**: Esta opção é habilitada pela flag `--devkey`. Quando habilitada, esta opção diz a ferramenta para utilizar o _devkey_ ao invés de procurar uma aplicação (para usar a _AppKey_).
 
+Alguns exemplos deste comando são mostrados abaixo:
+```
+(UNIX)
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --app app-test
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --devkey
+(Windows)
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --app app-test
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --devkey
+```
 ### Comando `req`
 _**[CORE REQUIRED]**_
+Este comando envia uma mensagem para um nó da rede mesh bluetooth. Este comando pode receber 4 argumentos e uma opção:
+* **alvo**: Este argumento é passado após a flag `--target` (ou `-t`). Seu valor definirá o nome do nó, cuja a mensagem será enviada. Caso não exista um nó com o nome especificado, então o comando retornará um erro. Este argumento é obrigatório.
+* **opcode**: Este argumento é passado após a flag `--opcode` (ou `-o`). Seu valor definirá o opcode da mensagem que será enviada. Esse argumento deve ser uma _hexstring_, contendo 1, 2 ou 3 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. Este argumento é obrigatório.
+* **parametros**: Este argumento é passado após a flag `--parameters` (ou `-p`). Seu valor definirá os parametros da mensagem que será enviada. Esse argumento deve ser uma _hexstring_, contendo no máximo 379 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. Este argumento é obrigatório.
+* **aplicação**: Este argumento é passado após a flag `--app` (ou `-a`). Seu valor definirá qual será a aplicação utilizada pela mensagem. Esse argumento não é obrigatório. Caso esse argumento não for especificado, então a ferramenta irá utilizar a primeira aplicação que o nó está cadastrado. O comando retornará um erro se o nó não estiver cadastrado em nenhuma aplicação e a opção `--devkey` não for habilitada.
+* **devkey**: Esta opção é habilitada pela flag `--devkey`. Quando habilitada, esta opção diz a ferramenta para utilizar o _devkey_ ao invés de procurar uma aplicação (para usar a _AppKey_).
 
+Alguns exemplos deste comando são mostrados abaixo:
+```
+(UNIX)
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --app app-test
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --devkey
+(Windows)
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --app app-test
+python3 bluebees.py node send --target no-test -o 8202 -p 01000000 --devkey
+```
 ### Comando `config`
 _**[CORE REQUIRED]**_
