@@ -9,7 +9,7 @@ Este comando provisiona um dispositivo. Isto é, adiciona um novo nó na rede ap
 * **rede**: Este argumento é passado após a flag `--network` (ou `-w`). Seu valor definirá o nome da rede, na qual o nó será cadastrado. Caso não exista uma rede com o nome especificado, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
 * **UUID**: Este argumento é passado após a flag `--uuid` (ou `-i`). Seu valor definirá o UUID do dispositivo alvo do provisionamento. Este argumento é obrigatorio (caso o argumento template não for especificado). O UUID deve ser passado como uma _hexstring_, contendo no máximo 16 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. Se o valor do UUID possuir menos de 16 bytes, então a quatidade de bytes que falta para completar os 16 bytes serão preenchidos com `00h`.
 * **endereço**: Este argumento é passado após a flag `--address` (ou `-a`). Seu valor definirá o endereço do nó que será criado. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para o endereço do nó que será criado. Esse argumento deve ser uma _hexstring_, contendo 2 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir um nó com o mesmo valor do endereço especificado.
-* **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome do nó), `network` (representando o nome da rede, na qual o nó será cadrastrado), `address` (representando o endereço do nó) e `uuid` (representando o UUID do dispositivo alvo do provisionado). O comando retornará um erro, se:
+* **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação do nó (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome do nó), `network` (representando o nome da rede, na qual o nó será cadrastrado), `address` (representando o endereço do nó) e `uuid` (representando o UUID do dispositivo alvo do provisionado). O comando retornará um erro, se:
   * Não existir a palavra-chave `name` no arquivo especificado;
   * Não existir a palavra-chave `network` no arquivo especificado;
   * Não existir a palavra-chave `uuid` no arquivo especificado;
@@ -106,3 +106,20 @@ python3 bluebees.py node send --target no-test -o 8202 -p 01000000 -r 8203 --dev
 ```
 ### Comando `config`
 _**[CORE REQUIRED]**_
+Este comando configura um determinado nó, criado pela ferramenta. A configuração deste comando consiste em três partes:
+* Adição de chaves de aplicação a um nó;
+* Atribuição de endereços de publicação e inscrição;
+* Envio de comandos pós-configuração
+
+Cada uma destas etapas correspondem à uma região do arquivo de configuração (veja esta [seção]() para mais informações sobre _arquivo de configuração_). Os argumentos recebidos são:
+* **nome**: Este argumento é passado após a flag `--name` (ou `-n`). Seu valor definirá o nome do nó que será configurado. Caso não exista um nó o nome especificado, então o comando retornará um erro. Este argumento é obrigatório.
+* **configuração**: Este argumento é passado após a flag `--config` (ou `-c`). O valor especificado deve ser um arquivo de configuração, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome do nó), `network` (representando o nome da rede, na qual o nó será cadrastrado), `address` (representando o endereço do nó) e `uuid` (representando o UUID do dispositivo alvo do provisionado). O comando retornará um erro, se:
+  * Não existir a palavra-chave `name` no arquivo especificado;
+  * Não existir a palavra-chave `network` no arquivo especificado;
+  * Não existir a palavra-chave `uuid` no arquivo especificado;
+  * Já existir um nó com o nome especificado no arquivo;
+  * Não existir uma rede com o nome especificado no arquivo;
+  * Já existir um nó com a chave especificada no arquivo.
+
+Se a palavra chave `address` não for encontrada no arquivo especificado, então o endereço do nó será gerado aleatoriamente. A utilização deste argumento torna os argumentos nome e rede não obrigatórios.
+
