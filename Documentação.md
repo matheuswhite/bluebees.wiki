@@ -62,11 +62,12 @@ O módulo `net` é responsável pelo gerenciamento das redes mesh bluetooth da f
 
 Este comando cria uma nova rede mesh bluetooth. Este comando é necessário para a criação de aplicações e nós. Existe três argumentos possíveis:
 * **nome**: Este argumento é passado após a flag `--name` (ou `-n`). Seu valor definirá o nome da rede que será criada. Caso uma rede com o mesmo nome já exista, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
-* **chave**: Este argumento é passado após a flag `--key` (out `-k`). Seu valor definirá a chave de rede (_NetKey_) da rede que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de rede (_NetKey_) da rede que será criada. Esse argumento deve ser uma _hexstring_. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir uma rede com o valor da chave de rede (_NetKey_) especificado.
+* **chave**: Este argumento é passado após a flag `--key` (ou `-k`). Seu valor definirá a chave de rede (_NetKey_) da rede que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de rede (_NetKey_) da rede que será criada. Esse argumento deve ser uma _hexstring_, contendo 16 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir uma rede com o mesmo valor da chave de rede (_NetKey_) especificado.
 * **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome da aplicação) e `key` (representando a chave de rede). O comando retornará um erro, se:
   * Não existir a palavra-chave `name` no arquivo especificado;
   * Já existir uma rede com o nome especificado no arquivo;
   * Já existir uma rede com a chave especificada no arquivo.
+
 Se a palavra chave `key` não for encontrada no arquivo especificado, então uma chave de rede (_NetKey_) aleatória será disponibilizada. A utilização deste argumento torna o argumento nome não obrigatório.
 
 Alguns exemplos deste comando são mostrados abaixo:
@@ -118,24 +119,25 @@ O módulo `app` é responsável pelo gerenciamento das aplicações dentro das r
 Este comando cria uma nova aplicação associada à uma rede mesh bluetooth. Existe quatro argumentos possíveis:
 * **nome**: Este argumento é passado após a flag `--name` (ou `-n`). Seu valor definirá o nome da aplicação que será criada. Caso uma aplicação com o mesmo nome já exista, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
 * **rede**: Este argumento é passado após a flag `--network` (ou `-w`). Seu valor definirá o nome da rede, na qual a aplicação será cadastrada. Caso não exista uma rede com o nome especificado, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
-* **chave**: Este argumento é passado após a flag `--key` (out `-k`). Seu valor definirá a chave de aplicação (_AppKey_) da aplicação que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de aplicação (_AppKey_) da aplicação que será criada. Esse argumento deve ser uma _hexstring_. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir uma aplicação com o valor da chave de aplicação (_AppKey_) especificado.
-* **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome da aplicação), `network` (representando o nome da rede, na qual a aplicação será cadrastrada) e `key` (representando a chave de aplicação). O comando retornará um erro, se:
+* **chave**: Este argumento é passado após a flag `--key` (ou `-k`). Seu valor definirá a chave de aplicação (_AppKey_) da aplicação que será criada. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para a chave de aplicação (_AppKey_) da aplicação que será criada. Esse argumento deve ser uma _hexstring_, contendo 16 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir uma aplicação com o mesmo valor da chave de aplicação (_AppKey_) especificado.
+* **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação da aplicação (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome da aplicação), `network` (representando o nome da rede, na qual a aplicação será cadrastrada) e `key` (representando a chave de aplicação). O comando retornará um erro, se:
   * Não existir a palavra-chave `name` no arquivo especificado;
   * Não existir a palavra-chave `network` no arquivo especificado;
   * Já existir uma aplicação com o nome especificado no arquivo;
   * Não existir uma rede com o nome especificado no arquivo;
   * Já existir uma aplicação com a chave especificada no arquivo.
-Se a palavra chave `key` não for encontrada no arquivo especificado, então uma chave de aplicação (_AppKey_) aleatória será disponibilizada. A utilização deste argumento torna os argumentos nome e rede não obrigatórios.
+
+Se a palavra chave `key` não for encontrada no arquivo especificado, então uma chave de aplicação (_AppKey_) aleatória será disponibilizada. A utilização do argumento **template** torna os argumentos **nome** e **rede** não obrigatórios.
 
 Alguns exemplos deste comando são mostrados abaixo:
 ```shell
 (UNIX)
-python3 bluebees.py app new --name app-test
-python3 bluebees.py app new --name app-test --key 123456789012345678901234567890aa
+python3 bluebees.py app new --name app-test -w rede-test
+python3 bluebees.py app new --name app-test -w rede-test --key 123456789012345678901234567890aa
 python3 bluebees.py app new --template app_template.yml
 (Windows)
-python bluebees.py app new --name app-test
-python bluebees.py app new --name app-test --key 123456789012345678901234567890aa
+python bluebees.py app new --name app-test -w rede-test
+python bluebees.py app new --name app-test -w rede-test --key 123456789012345678901234567890aa
 python bluebees.py app new --template app_template.yml
 ```
 ---
@@ -185,10 +187,65 @@ O módulo `node` é responsável pelo gerenciamento dos nós da rede mesh blueto
 
 ### *new*
 _**[CORE REQUIRED]**_
+Este comando provisiona um dispositivo. Isto é, adiciona um novo nó na rede apartir de um dispositivo que não está na rede. Existem 5 argumrntos possíveis que este comando pode receber:
 
+* **nome**: Este argumento é passado após a flag `--name` (ou `-n`). Seu valor definirá o nome do nó que será criado. Caso um nó com o mesmo nome já exista, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
+* **rede**: Este argumento é passado após a flag `--network` (ou `-w`). Seu valor definirá o nome da rede, na qual o nó será cadastrado. Caso não exista uma rede com o nome especificado, então o comando retornará um erro. Este argumento é obrigatório (caso o argumento template não for especificado)
+* **UUID**: Este argumento é passado após a flag `--uuid` (ou `-i`). Seu valor definirá o UUID do dispositivo alvo do provisionamento. Este argumento é obrigatorio (caso o argumento template não for especificado). O UUID deve ser passado como uma _hexstring_, contendo no máximo 16 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. Se o valor do UUID possuir menos de 16 bytes, então a quatidade de bytes que falta para completar os 16 bytes serão preenchidos com `00h`.
+* **endereço**: Este argumento é passado após a flag `--address` (ou `-a`). Seu valor definirá o endereço do nó que será criado. Este argumento é opcional. Se não for especificado, então um valor aleatório será disponibilizado para o endereço do nó que será criado. Esse argumento deve ser uma _hexstring_, contendo 2 bytes. Uma _hexstring_ é um valor hexadecimal no formato de string, sendo que cada par de caracteres representam um byte. O comando retornará um erro, se já existir um nó com o mesmo valor do endereço especificado.
+* **template**: Este argumento é passado após a flag `--template` (ou `-t`). O valor especificado deve ser um arquivo de template, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome do nó), `network` (representando o nome da rede, na qual o nó será cadrastrado), `address` (representando o endereço do nó) e `uuid` (representando o UUID do dispositivo alvo do provisionado). O comando retornará um erro, se:
+  * Não existir a palavra-chave `name` no arquivo especificado;
+  * Não existir a palavra-chave `network` no arquivo especificado;
+  * Não existir a palavra-chave `uuid` no arquivo especificado;
+  * Já existir um nó com o nome especificado no arquivo;
+  * Não existir uma rede com o nome especificado no arquivo;
+  * Já existir um nó com a chave especificada no arquivo.
+
+Se a palavra chave `address` não for encontrada no arquivo especificado, então o endereço do nó será gerado aleatoriamente. A utilização deste argumento torna os argumentos nome e rede não obrigatórios.
+
+O processo de provisionamento é composto por 11 etapas. Em cada etapa, várias tentativas são realizadas para garantir que o provisionamento seja concluído. Entretanto este processo pode falhar. Na presença de erros uma mensagem de erro será mostrada e o comando deverá ser reiniciado.
+
+Alguns exemplos deste comando são mostrados abaixo:
+```shell
+(UNIX)
+python3 bluebees.py node new --name no-test -w rede-test --uuid aabb
+python3 bluebees.py node new --name no-test -w rede-test --uuid aabb --key 7aba
+python3 bluebees.py node new --template no_template.yml
+(Windows)
+python bluebees.py node new --name no-test -w rede-test --uuid aabb
+python bluebees.py node new --name no-test -w rede-test --uuid aabb --key 7aba
+python bluebees.py node new --template no_template.yml
+```
+---
+**NOTA:** Caso o número máximo de nós, que podem ser criadas, for alcançado, então o comando retornará um erro.
+
+---
 ### *list*
+Este comando lista o nome dos nós criados na ferramenta. Caso não exista nenhum nó criado na ferramenta, então uma mensagem será mostrada, informando que não existe nós criados. Este comando não recebe argumentos. Um exemplo do comando é mostrado abaixo:
+```shell
+(UNIX)
+python3 bluebees.py node list
+(Windows)
+python bluebees.py node list
+```
 
 ### *info*
+Este comando apresenta as informações de um nó criado na ferramenta. O único argumento que este comando recebe é o nome do nó. O nome do nó é passado após a flag `--name` (ou `-n`). Se não existir nenhum nó com o nome especificado, então o comando retornará um erro. As informações apresentadas são:
+* Nome da nó;
+* Endereço do nó;
+* O device UUID do dispositivo;
+* Chave de dispositivo (_DevKey_);
+* Sequence number (_SEQ number_);
+* Nome da rede, na qual o nó está cadastrada;
+* Uma lista com o nome das aplicações que o nó está cadastrado.
+
+Um exemplo do comando é mostrado abaixo:
+```shell
+(UNIX)
+python3 bluebees.py node info -n node-test
+(Windows)
+python bluebees.py node info -n node-test
+```
 
 ### *send*
 _**[CORE REQUIRED]**_
