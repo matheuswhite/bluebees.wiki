@@ -45,7 +45,7 @@ As partes do comando entre colchetes são variáveis. Isto é, dependendo do con
 ## Templates
 Os templates são arquivos que definem regras para a criação de redes, aplicações e nós dentro da ferramenta. O tipo dos arquivos de template são sempre YAML e com a extensão `.yml`. Neste tipo de arquivo exitem as palavras-chave e os valores. As palavras chave representam uma descrição para o dado, enquanto os valores indicam o conteúdo do dado. Para exemplificar, imagine que deseja-se descrever as informações pessoais de um indivíduo. Para isso, é necessário obter: o nome, a idade, o estado civil, o número da identidade, etc (Esta lista são as palavras chave). Deste modo, pessoas diferentes possuem nomes diferentes (Cada nome diferente representa um valor diferente). O arquivo YAML deste exemplo ficaria da seguinte forma:
 ```YAML
-nome: Joaquina
+nome: Catarina
 idade: 20
 estado_civil: solteira
 numero_id: 11259623
