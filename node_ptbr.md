@@ -107,19 +107,18 @@ python3 bluebees.py node send --target no-test -o 8202 -p 01000000 -r 8203 --dev
 ### Comando `config`
 _**[CORE REQUIRED]**_
 Este comando configura um determinado nó, criado pela ferramenta. A configuração deste comando consiste em três partes:
-* Adição de chaves de aplicação a um nó;
-* Atribuição de endereços de publicação e inscrição;
+* Adição de chaves de aplicação (_AppKey_) a um nó;
+* Atribuição de endereços de publicação e inscrição a modelos;
 * Envio de comandos pós-configuração
 
-Cada uma destas etapas correspondem à uma região do arquivo de configuração (veja esta [seção]() para mais informações sobre _arquivo de configuração_). Os argumentos recebidos são:
+Cada uma destas etapas correspondem à uma região do arquivo de configuração (veja esta [seção](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#arquivo-de-configura%C3%A7%C3%A3o) para mais informações sobre _arquivo de configuração_). Os argumentos recebidos são:
 * **nome**: Este argumento é passado após a flag `--name` (ou `-n`). Seu valor definirá o nome do nó que será configurado. Caso não exista um nó o nome especificado, então o comando retornará um erro. Este argumento é obrigatório.
-* **configuração**: Este argumento é passado após a flag `--config` (ou `-c`). O valor especificado deve ser um arquivo de configuração, para a criação da rede (veja [isto](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#templates) para mais informações sobre _arquivo de template_). As palavras chave utilizada neste arquivo de template são: `name` (representando o nome do nó), `network` (representando o nome da rede, na qual o nó será cadrastrado), `address` (representando o endereço do nó) e `uuid` (representando o UUID do dispositivo alvo do provisionado). O comando retornará um erro, se:
-  * Não existir a palavra-chave `name` no arquivo especificado;
-  * Não existir a palavra-chave `network` no arquivo especificado;
-  * Não existir a palavra-chave `uuid` no arquivo especificado;
-  * Já existir um nó com o nome especificado no arquivo;
-  * Não existir uma rede com o nome especificado no arquivo;
-  * Já existir um nó com a chave especificada no arquivo.
+* **configuração**: Este argumento é passado após a flag `--config` (ou `-c`). O valor especificado deve ser um arquivo de configuração, para a configurar o nó (veja esta [seção](https://github.com/matheuswhite/bluebees/wiki/Documenta%C3%A7%C3%A3o#arquivo-de-configura%C3%A7%C3%A3o) para mais informações sobre _arquivo de configuração_). Caso o arquivo não exista, o comando retornará um erro.
 
-Se a palavra chave `address` não for encontrada no arquivo especificado, então o endereço do nó será gerado aleatoriamente. A utilização deste argumento torna os argumentos nome e rede não obrigatórios.
-
+O formato do comando é mostrado a seguir:
+```
+(UNIX)
+python3 bluebees.py node config --name no-test -c node_config.yml
+(Windows)
+python3 bluebees.py node config --name no-test -c node_config.yml
+```
