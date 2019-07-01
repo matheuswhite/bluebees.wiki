@@ -1,4 +1,4 @@
-# Sumário
+# Índice
 - [Instalação](https://github.com/matheuswhite/bluebees/wiki/Instala%C3%A7%C3%A3o)
 - [Exemplo](https://github.com/matheuswhite/bluebees/wiki/Exemplo)
 - Módulos
