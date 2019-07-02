@@ -53,3 +53,27 @@ Se tudo ocorrer corretamente, o resultado do comando será semelhante a imagem a
 ![]()
 
 ## 6º Passo
+O sexto passo é configurar o nó recém criado. Para isso foi criado um arquivo na pasta da ferramenta, como o nome ```node-config.yaml```. Esse arquivo é detalhado abaixo:
+```YAML
+applications:
+  - app-test
+models:
+  - id: '1000' # generic onoff server
+    publication: '6933'
+    subscription: ['C933']
+    application: app-test
+  - id: '1002' # generic level server
+    publication: '6933'
+    subscription: ['C934']
+    application: app-test
+```
+
+Nesse arquivo é adicionado a aplicação ```app-test``` ao nó, ao modelo ```0x1000``` do nó e ao modelo ```0x1002``` do nó. O modelo ```0x1000``` é configurado para publicar no endereço ```0x6933``` e se inscrever no endereço ```0xC933``. O modelo ```0x1002``` é configurado para publicar no endereço ```0x6933``` e se inscrever no endereço ```0xC934```. O comando que deve ser executado é o seguinte:
+```
+python3 bluebees node config --target node-test --config node-config.yaml
+```
+
+A palavra ```node```, representa que o comando será executado no contexto "nó". A palavra ```config```, indica que um nó será configurado. A flag ```--target``` é utilizada para indicar que a próxima palavra será o nome do nó que será configurado. A flag ```--config``` é utilizada para indicar o arquivo de configuração que será utilizado.
+
+Se tudo ocorrer corretamente, o resultado do comando será semelhante a imagem abaixo:
+![]()
