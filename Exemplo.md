@@ -53,7 +53,7 @@ Se tudo ocorrer corretamente, o resultado do comando será semelhante a imagem a
 ![]()
 
 ## 6º Passo
-O sexto passo é configurar o nó recém criado. Para isso foi criado um arquivo na pasta da ferramenta, como o nome ```node-config.yaml```. Esse arquivo é detalhado abaixo:
+O sexto passo é configurar o nó recém criado. Para isso foi criado um arquivo na pasta da ferramenta, como o nome ```node-config.yml```. Esse arquivo é detalhado abaixo:
 ```YAML
 applications:
   - app-test
