@@ -70,10 +70,10 @@ models:
 
 Nesse arquivo é adicionado a aplicação ```app-test``` ao nó, ao modelo ```0x1000``` do nó e ao modelo ```0x1002``` do nó. O modelo ```0x1000``` é configurado para publicar no endereço ```0x6933``` e se inscrever no endereço ```0xC933``. O modelo ```0x1002``` é configurado para publicar no endereço ```0x6933``` e se inscrever no endereço ```0xC934```. O comando que deve ser executado é o seguinte:
 ```
-python3 -m bluebees node config --target node-test --config node-config.yaml
+python3 -m bluebees node config --name node-test --config node-config.yaml
 ```
 
-A palavra ```node```, representa que o comando será executado no contexto "nó". A palavra ```config```, indica que um nó será configurado. A flag ```--target``` é utilizada para indicar que a próxima palavra será o nome do nó que será configurado. A flag ```--config``` é utilizada para indicar o arquivo de configuração que será utilizado.
+A palavra ```node```, representa que o comando será executado no contexto "nó". A palavra ```config```, indica que um nó será configurado. A flag ```--name``` é utilizada para indicar que a próxima palavra será o nome do nó que será configurado. A flag ```--config``` é utilizada para indicar o arquivo de configuração que será utilizado.
 
 Se tudo ocorrer corretamente, o resultado do comando será semelhante a imagem abaixo:
 ![]()
