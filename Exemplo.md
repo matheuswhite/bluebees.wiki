@@ -7,7 +7,7 @@ Para que esse tutorial funcione é necessário que o procedimento de [instalaç�
 ## 1º Passo
 O primeiro passo é executar o comando abaixo, em um terminal diferente:
 ```
-python3 -m bluebees net new --name net-test
+python3 -m bluebees core run -s
 ```
 É necessário que esse comando esteja executando para que outros comandos funcionem. Se tudo ocorrer corretamente, o resultado do comando será semelhante a imagem abaixo:
 ![]()
